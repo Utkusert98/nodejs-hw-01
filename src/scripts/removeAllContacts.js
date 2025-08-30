@@ -1,13 +1,11 @@
-import { writeContacts } from "../utils/writeContacts.js";
+import { readContacts } from '../utils/readContacts.js';
+import { writeContacts } from '../utils/writeContacts.js';
 
 export const removeAllContacts = async () => {
-    try {
-        
-
-        writeContacts([]);
-    } catch (error) {
-        console.error('Something went wrong', error);
-    }
+  const existing = await readContacts();
+  const removedCount = existing.length;
+  await writeContacts([]);
+  return { removed: removedCount };
 };
 
-removeAllContacts();
+console.log(await removeAllContacts());
