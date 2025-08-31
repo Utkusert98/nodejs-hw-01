@@ -10,13 +10,11 @@ export const readContacts = async () => {
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
   } catch (err) {
-    // If file doesn't exist, create it and return empty array
     if (err.code === 'ENOENT') {
       await fs.mkdir(path.dirname(DB_PATH), { recursive: true });
       await fs.writeFile(DB_PATH, '[]', 'utf-8');
       return [];
     }
-    // If JSON parse error, reset file to empty array
     if (err instanceof SyntaxError) {
       console.warn(`${DB_PATH} contains invalid JSON. Resetting to []`);
       await fs.writeFile(DB_PATH, '[]', 'utf-8');
